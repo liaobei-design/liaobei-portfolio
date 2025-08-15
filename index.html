@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>聊备·Design | 包装设计作品集</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#1A1A1A',
+            secondary: '#666666',
+            accent: '#FF5722',
+            light: '#F9F9F9',
+            gray: '#F0F0F0'
+          },
+          fontFamily: {
+            inter: ['Inter', 'sans-serif'],
+          },
+        },
+      }
+    }
+  </script>
+  
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .content-auto { content-visibility: auto; }
+      .card-hover { @apply transition-all duration-300 hover:shadow-xl hover:-translate-y-1; }
+      .img-cover { @apply w-full h-full object-cover; }
+    }
+    
+    body { @apply font-inter bg-light text-primary antialiased; }
+    html { scroll-behavior: smooth; }
+    
+    /* 图片加载占位样式 */
+    .img-placeholder {
+      background-color: #f0f0f0;
+      background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h20v20H0V0zm10 17a7 7 0 1 0 0-14 7 7 0 0 0 0 14zm20 0a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM10 37a7 7 0 1 0 0-14 7 7 0 0 0 0 14zm10-17h20v20H20V20zm10 17a7 7 0 1 0 0-14 7 7 0 0 0 0 14z' fill='%23ddd' fill-opacity='0.4' fill-rule='evenodd'/%3E%3C/svg%3E");
+    }
+  </style>
+</head>
+
+<body>
+  <!-- 导航栏 -->
+  <header id="navbar" class="fixed w-full top-0 z-50 bg-white/95 backdrop-blur-sm shadow-sm transition-all duration-300">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16">
+        <a href="#home" class="text-2xl font-bold tracking-tight">
+          聊备<span class="text-accent">.</span>Design
+        </a>
+        
+        <nav class="hidden md:flex space-x-8">
+          <a href="#home" class="text-secondary hover:text-accent transition-colors">首页</a>
+          <a href="#works" class="text-secondary hover:text-accent transition-colors">作品</a>
+          <a href="#drafts" class="text-secondary hover:text-accent transition-colors">草稿</a>
+          <a href="#about" class="text-secondary hover:text-accent transition-colors">关于</a>
+          <a href="#contact" class="text-secondary hover:text-accent transition-colors">联系</a>
+        </nav>
+        
+        <button id="menu-toggle" class="md:hidden text-primary focus:outline-none">
+          <i class="fa fa-bars text-xl"></i>
+        </button>
+      </div>
+    </div>
+    
+    <div id="mobile-menu" class="md:hidden hidden bg-white border-t">
+      <div class="container mx-auto px-4 py-3 space-y-2">
+        <a href="#home" class="block py-2 text-secondary hover:text-accent">首页</a>
+        <a href="#works" class="block py-2 text-secondary hover:text-accent">作品</a>
+        <a href="#drafts" class="block py-2 text-secondary hover:text-accent">草稿</a>
+        <a href="#about" class="block py-2 text-secondary hover:text-accent">关于</a>
+        <a href="#contact" class="block py-2 text-secondary hover:text-accent">联系</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 英雄区域 -->
+  <section id="home" class="pt-24 pb-16 md:pt-32 md:pb-24">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row items-center gap-10 lg:gap-16">
+        <div class="lg:w-1/2 space-y-6">
+          <h1 class="text-[clamp(2.5rem,6vw,4rem)] font-bold leading-tight">
+            包装设计<br>
+            <span class="text-accent">创造品牌价值</span>
+          </h1>
+          <p class="text-secondary text-lg md:text-xl max-w-lg">
+            9年设计经验，AI跨界整合者，400家门店非遗包装设计师，落地800+款包装，23万私域主理人。
+          </p>
+          <div class="flex flex-wrap gap-4 pt-2">
+            <a href="#works" class="px-8 py-3 bg-accent text-white font-medium rounded-md hover:bg-accent/90 transition-colors shadow-md">
+              浏览作品
+            </a>
+            <a href="#contact" class="px-8 py-3 border border-primary text-primary font-medium rounded-md hover:border-accent hover:text-accent transition-colors">
+              合作咨询
+            </a>
+          </div>
+        </div>
+        <div class="lg:w-1/2 w-full mt-10 lg:mt-0">
+          <div class="relative">
+            <div class="w-full h-[500px] md:h-[600px] rounded-xl overflow-hidden shadow-2xl">
+              <!-- 主视觉包装作品：优先本地图片，失败则加载在线图 -->
+              <img src="main-work.jpg" 
+                   alt="包装设计代表作品" 
+                   class="img-cover"
+                   onerror="this.src='https://picsum.photos/id/1080/800/1000'; this.classList.add('img-placeholder')">
+            </div>
+            <div class="absolute -bottom-6 -left-6 w-32 h-32 bg-accent/20 rounded-full blur-2xl -z-10"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 作品分类区域 -->
+  <section id="works" class="py-16 md:py-24 bg-white">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-[clamp(2rem,5vw,3rem)] font-bold text-center mb-4">包装设计作品</h2>
+      <p class="text-secondary text-center max-w-2xl mx-auto mb-12">精选不同品类的包装设计案例，展现设计理念与商业价值的融合</p>
+      
+      <div class="flex flex-wrap justify-center gap-3 mb-12">
+        <button class="category-btn active px-5 py-2 rounded-full bg-primary text-white font-medium" data-category="all">全部</button>
+        <button class="category-btn px-5 py-2 rounded-full bg-gray text-primary font-medium hover:bg-gray-200 transition-colors" data-category="food">食品包装</button>
+        <button class="category-btn px-5 py-2 rounded-full bg-gray text-primary font-medium hover:bg-gray-200 transition-colors" data-category="fragrance">香薰包装</button>
+        <button class="category-btn px-5 py-2 rounded-full bg-gray text-primary font-medium hover:bg-gray-200 transition-colors" data-category="gift">礼盒包装</button>
+        <button class="category-btn px-5 py-2 rounded-full bg-gray text-primary font-medium hover:bg-gray-200 transition-colors" data-category="festival">节日包装</button>
+      </div>
+      
+      <!-- 作品网格：全部使用包装设计效果图 -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+        <!-- 食品包装作品1 -->
+        <div class="work-item group" data-category="food">
+          <div class="bg-light rounded-xl overflow-hidden shadow-md card-hover mb-4">
+            <div class="aspect-[3/4]">
+              <img src="food-1.jpg" 
+                   alt="有机食品包装设计" 
+                   class="img-cover"
+                   onerror="this.src='https://picsum.photos/id/431/600/800'; this.classList.add('img-placeholder')">
+            </div>
+            <div class="p-5">
+              <h3 class="text-lg font-semibold mb-1">有机食品系列包装</h3>
+              <p class="text-secondary text-sm">食品包装 | 简约风格</p>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 食品包装作品2 -->
+        <div class="work-item group" data-category="food">
+          <div class="bg-light rounded-xl overflow-hidden shadow-md card-hover mb-4">
+            <div class="aspect-[3/4]">
+              <img src="food-2.jpg" 
+                   alt="手工巧克力包装设计" 
+                   class="img-cover"
+                   onerror="this.src='https://picsum.photos/id/292/600/800'; this.classList.add('img-placeholder')">
+            </div>
+            <div class="p-5">
+              <h3 class="text-lg font-semibold mb-1">手工巧克力礼盒</h3>
+              <p class="text-secondary text-sm">食品包装 | 高端质感</p>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 香薰包装作品1 -->
+        <div class="work-item group" data-category="fragrance">
+          <div class="bg-light rounded-xl overflow-hidden shadow-md card-hover mb-4">
+            <div class="aspect-[3/4]">
+              <img src="fragrance-1.jpg" 
+                   alt="天然香薰包装设计" 
+                   class="img-cover"
+                   onerror="this.src='https://picsum.photos/id/3/600/800'; this.classList.add('img-placeholder')">
+            </div>
+            <div class="p-5">
+              <h3 class="text-lg font-semibold mb-1">天然香薰系列</h3>
+              <p class="text-secondary text-sm">香薰包装 | 自然风格</p>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 香薰包装作品2 -->
+        <div class="work-item group" data-category="fragrance">
+          <div class="bg-light rounded-xl overflow-hidden shadow-md card-hover mb-4">
+            <div class="aspect-[3/4]">
+              <img src="fragrance-2.jpg" 
+                   alt="高端香水包装设计" 
+                   class="img-cover"
+                   onerror="this.src='https://picsum.photos/id/21/600/800'; this.classList.add('img-placeholder')">
+            </div>
+            <div class="p-5">
+              <h3 class="text-lg font-semibold mb-1">高端香水包装</h3>
+              <p class="text-secondary text-sm">香薰包装 | 奢华风格</p>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 礼盒包装作品1 -->
+        <div class="work-item group" data-category="gift">
+          <div class="bg-light rounded-xl overflow-hidden shadow-md card-hover mb-4">
+            <div class="aspect-[3/4]">
+              <img src="gift-1.jpg" 
+                   alt="高端礼盒包装设计" 
+                   class="img-cover"
+                   onerror="this.src='https://picsum.photos/id/30/600/800'; this.classList.add('img-placeholder')">
+            </div>
+            <div class="p-5">
+              <h3 class="text-lg font-semibold mb-1">奢华礼盒系列</h3>
+              <p class="text-secondary text-sm">礼盒包装 | 精致工艺</p>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 礼盒包装作品2 -->
+        <div class="work-item group" data-category="gift">
+          <div class="bg-light rounded-xl overflow-hidden shadow-md card-hover mb-4">
+            <div class="aspect-[3/4]">
+              <img src="gift-2.jpg" 
+                   alt="定制礼品包装设计" 
+                   class="img-cover"
+                   onerror="this.src='https://picsum.photos/id/42/600/800'; this.classList.add('img-placeholder')">
+            </div>
+            <div class="p-5">
+              <h3 class="text-lg font-semibold mb-1">定制礼品包装</h3>
+              <p class="text-secondary text-sm">礼盒包装 | 个性化设计</p>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 节日包装作品1 -->
+        <div class="work-item group" data-category="festival">
+          <div class="bg-light rounded-xl overflow-hidden shadow-md card-hover mb-4">
+            <div class="aspect-[3/4]">
+              <img src="festival-1.jpg" 
+                   alt="春节包装设计" 
+                   class="img-cover"
+                   onerror="this.src='https://picsum.photos/id/96/600/800'; this.classList.add('img-placeholder')">
+            </div>
+            <div class="p-5">
+              <h3 class="text-lg font-semibold mb-1">春节限定包装</h3>
+              <p class="text-secondary text-sm">节日包装 | 传统元素</p>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 节日包装作品2 -->
+        <div class="work-item group" data-category="festival">
+          <div class="bg-light rounded-xl overflow-hidden shadow-md card-hover mb-4">
+            <div class="aspect-[3/4]">
+              <img src="festival-2.jpg" 
+                   alt="中秋礼盒包装设计" 
+                   class="img-cover"
+                   onerror="this.src='https://picsum.photos/id/20/600/800'; this.classList.add('img-placeholder')">
+            </div>
+            <div class="p-5">
+              <h3 class="text-lg font-semibold mb-1">中秋礼盒设计</h3>
+              <p class="text-secondary text-sm">节日包装 | 现代演绎</p>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 节日包装作品3 -->
+        <div class="work-item group" data-category="festival">
+          <div class="bg-light rounded-xl overflow-hidden shadow-md card-hover mb-4">
+            <div class="aspect-[3/4]">
+              <img src="festival-3.jpg" 
+                   alt="圣诞包装设计" 
+                   class="img-cover"
+                   onerror="this.src='https://picsum.photos/id/28/600/800'; this.classList.add('img-placeholder')">
+            </div>
+            <div class="p-5">
+              <h3 class="text-lg font-semibold mb-1">圣诞主题包装</h3>
+              <p class="text-secondary text-sm">节日包装 | 氛围营造</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 设计草稿区域 -->
+  <section id="drafts" class="py-16 md:py-24 bg-gray">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-[clamp(2rem,5vw,3rem)] font-bold text-center mb-4">设计草稿</h2>
+      <p class="text-secondary text-center max-w-2xl mx-auto mb-12">记录设计过程中的灵感与构思，展示从概念到成品的演变轨迹</p>
+      
+      <!-- 草稿展示：包装设计草稿图 -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="bg-white rounded-xl overflow-hidden shadow-md card-hover">
+          <div class="aspect-square">
+            <img src="draft-1.jpg" 
+                 alt="食品包装设计草稿" 
+                 class="img-cover"
+                 onerror="this.src='https://picsum.photos/id/106/600/600'; this.classList.add('img-placeholder')">
+          </div>
+          <div class="p-5">
+            <h3 class="text-lg font-semibold mb-2">食品包装初稿</h3>
+            <p class="text-secondary text-sm">早期构思草图，探索不同的形态与结构可能性</p>
+          </div>
+        </div>
+        
+        <div class="bg-white rounded-xl overflow-hidden shadow-md card-hover">
+          <div class="aspect-square">
+            <img src="draft-2.jpg" 
+                 alt="香薰包装设计草稿" 
+                 class="img-cover"
+                 onerror="this.src='https://picsum.photos/id/116/600/600'; this.classList.add('img-placeholder')">
+          </div>
+          <div class="p-5">
+            <h3 class="text-lg font-semibold mb-2">香薰包装手绘稿</h3>
+            <p class="text-secondary text-sm">手绘概念草图，探索材质与香气的视觉表达</p>
+          </div>
+        </div>
+        
+        <div class="bg-white rounded-xl overflow-hidden shadow-md card-hover">
+          <div class="aspect-square">
+            <img src="draft-3.jpg" 
+                 alt="礼盒包装设计草稿" 
+                 class="img-cover"
+                 onerror="this.src='https://picsum.photos/id/126/600/600'; this.classList.add('img-placeholder')">
+          </div>
+          <div class="p-5">
+            <h3 class="text-lg font-semibold mb-2">礼盒结构设计</h3>
+            <p class="text-secondary text-sm">包装结构展开图与立体效果草图</p>
+          </div>
+        </div>
+        
+        <div class="bg-white rounded-xl overflow-hidden shadow-md card-hover">
+          <div class="aspect-square">
+            <img src="draft-4.jpg" 
+                 alt="节日包装设计草稿" 
+                 class="img-cover"
+                 onerror="this.src='https://picsum.photos/id/136/600/600'; this.classList.add('img-placeholder')">
+          </div>
+          <div class="p-5">
+            <h3 class="text-lg font-semibold mb-2">节日包装色彩方案</h3>
+            <p class="text-secondary text-sm">色彩搭配实验与方案对比</p>
+          </div>
+        </div>
+        
+        <div class="bg-white rounded-xl overflow-hidden shadow-md card-hover">
+          <div class="aspect-square">
+            <img src="draft-5.jpg" 
+                 alt="包装设计草图" 
+                 class="img-cover"
+                 onerror="this.src='https://picsum.photos/id/146/600/600'; this.classList.add('img-placeholder')">
+          </div>
+          <div class="p-5">
+            <h3 class="text-lg font-semibold mb-2">品牌标识应用草稿</h3>
+            <p class="text-secondary text-sm">探索品牌标识在不同包装形态上的应用效果</p>
+          </div>
+        </div>
+        
+        <div class="bg-white rounded-xl overflow-hidden shadow-md card-hover">
+          <div class="aspect-square">
+            <img src="draft-6.jpg" 
+                 alt="包装材质实验草稿" 
+                 class="img-cover"
+                 onerror="this.src='https://picsum.photos/id/156/600/600'; this.classList.add('img-placeholder')">
+          </div>
+          <div class="p-5">
+            <h3 class="text-lg font-semibold mb-2">材质与工艺实验</h3>
+            <p class="text-secondary text-sm">不同材质组合的视觉效果测试</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 关于区域：个人照片 -->
+  <section id="about" class="py-16 md:py-24 bg-white">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row items-center gap-12">
+        <div class="lg:w-2/5 w-full">
+          <div class="relative">
+            <div class="w-full rounded-xl overflow-hidden shadow-xl">
+              <!-- 个人照片：优先加载本地图片，失败则显示备用图 -->
+              <img src="my-photo.jpg" 
+                   alt="聊备 设计师照片" 
+                   class="img-cover"
+                   onerror="this.src='https://picsum.photos/id/64/800/1000'; this.classList.add('img-placeholder')">
+            </div>
+            <div class="absolute -bottom-6 -right-6 w-32 h-32 bg-accent/20 rounded-full blur-2xl -z-10"></div>
+          </div>
+        </div>
+        
+        <div class="lg:w-3/5 space-y-6">
+          <h2 class="text-[clamp(2rem,5vw,3rem)] font-bold">关于我</h2>
+          <p class="text-secondary text-lg">
+            我是聊备，拥有9年设计经验的包装设计师，同时也是AI跨界整合者。作为400家门店非遗包装设计师，已成功落地800+款包装设计，并担任23万私域主理人。
+          </p>
+          <p class="text-secondary text-lg">
+            我的设计理念是将传统文化与现代科技相结合，用设计连接文化传承与商业价值，让每一款包装都成为品牌的超级符号，为客户创造实实在在的市场价值。
+          </p>
+          
+          <div class="pt-4">
+            <h3 class="text-xl font-semibold mb-4">专业领域</h3>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+              <div class="flex items-center gap-2">
+                <i class="fa fa-check text-accent"></i>
+                <span>食品包装设计</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <i class="fa fa-check text-accent"></i>
+                <span>香薰包装设计</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <i class="fa fa-check text-accent"></i>
+                <span>礼盒包装设计</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <i class="fa fa-check text-accent"></i>
+                <span>节日包装设计</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <i class="fa fa-check text-accent"></i>
+                <span>品牌视觉设计</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <i class="fa fa-check text-accent"></i>
+                <span>AI设计整合</span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="pt-4">
+            <a href="#contact" class="inline-flex items-center gap-2 px-8 py-3 bg-accent text-white font-medium rounded-md hover:bg-accent/90 transition-colors shadow-md">
+              联系我 <i class="fa fa-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 联系区域 -->
+  <section id="contact" class="py-16 md:py-24 bg-gray">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-[clamp(2rem,5vw,3rem)] font-bold text-center mb-4">联系我</h2>
+      <p class="text-secondary text-center max-w-2xl mx-auto mb-12">
+        对我的设计作品感兴趣？或者有合作意向？请随时与我联系，期待与您交流
+      </p>
+      
+      <div class="flex flex-col lg:flex-row gap-10 lg:gap-16">
+        <div class="lg:w-1/2">
+          <form id="contact-form" class="bg-white p-6 md:p-8 rounded-xl shadow-md">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <label for="name" class="block text-sm font-medium text-gray-700 mb-1">姓名</label>
+                <input type="text" id="name" name="name" class="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-colors" placeholder="您的姓名" required>
+              </div>
+              <div>
+                <label for="email" class="block text-sm font-medium text-gray-700 mb-1">邮箱</label>
+                <input type="email" id="email" name="email" class="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-colors" placeholder="您的邮箱" required>
+              </div>
+            </div>
+            
+            <div class="mt-6">
+              <label for="subject" class="block text-sm font-medium text-gray-700 mb-1">主题</label>
+              <input type="text" id="subject" name="subject" class="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-colors" placeholder="消息主题" required>
+            </div>
+            
+            <div class="mt-6">
+              <label for="message" class="block text-sm font-medium text-gray-700 mb-1">消息</label>
+              <textarea id="message" name="message" rows="5" class="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-colors" placeholder="请输入您的消息内容..." required></textarea>
+            </div>
+            
+            <div class="mt-6">
+              <button type="submit" class="w-full md:w-auto px-8 py-3 bg-accent text-white font-medium rounded-md hover:bg-accent/90 transition-colors shadow-md">
+                发送消息
+              </button>
+            </div>
+          </form>
+        </div>
+        
+        <div class="lg:w-1/2 flex flex-col justify-center">
+          <div class="space-y-8">
+            <div class="flex items-start gap-4">
+              <div class="bg-accent/10 p-3 rounded-full text-accent">
+                <i class="fa fa-envelope text-xl"></i>
+              </div>
+              <div>
+                <h3 class="text-xl font-semibold mb-1">邮箱</h3>
+                <p class="text-secondary">随时可以通过邮件联系我，我会尽快回复</p>
+                <a href="mailto:310912138@qq.com" class="text-accent hover:underline mt-1 inline-block">310912138@qq.com</a>
+              </div>
+            </div>
+            
+            <div class="flex items-start gap-4">
+              <div class="bg-accent/10 p-3 rounded-full text-accent">
+                <i class="fa fa-phone text-xl"></i>
+              </div>
+              <div>
+                <h3 class="text-xl font-semibold mb-1">电话</h3>
+                <p class="text-secondary">工作时间可以通过电话联系我</p>
+                <a href="tel:+8617730231059" class="text-accent hover:underline mt-1 inline-block">+86 177 3023 1059</a>
+              </div>
+            </div>
+            
+            <div>
+              <h3 class="text-xl font-semibold mb-4">社交媒体</h3>
+              <div class="flex gap-4">
+                <a href="#" class="bg-primary text-white p-3 rounded-full hover:bg-accent transition-colors">
+                  <i class="fa fa-instagram"></i>
+                </a>
+                <a href="#" class="bg-primary text-white p-3 rounded-full hover:bg-accent transition-colors">
+                  <i class="fa fa-behance"></i>
+                </a>
+                <a href="#" class="bg-primary text-white p-3 rounded-full hover:bg-accent transition-colors">
+                  <i class="fa fa-dribbble"></i>
+                </a>
+                <a href="#" class="bg-primary text-white p-3 rounded-full hover:bg-accent transition-colors">
+                  <i class="fa fa-weixin"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 页脚 -->
+  <footer class="bg-primary text-white py-12">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row justify-between items-center gap-8">
+        <div>
+          <a href="#" class="text-2xl font-bold tracking-tighter">
+            聊备<span class="text-accent">.</span>Design
+          </a>
+          <p class="text-gray-400 mt-2">包装设计作品集</p>
+        </div>
+        
+        <div class="flex flex-col md:flex-row gap-8 items-center">
+          <nav class="hidden md:flex space-x-8">
+            <a href="#home" class="text-gray-400 hover:text-accent transition-colors">首页</a>
+            <a href="#works" class="text-gray-400 hover:text-accent transition-colors">作品</a>
+            <a href="#drafts" class="text-gray-400 hover:text-accent transition-colors">草稿</a>
+            <a href="#about" class="text-gray-400 hover:text-accent transition-colors">关于</a>
+            <a href="#contact" class="text-gray-400 hover:text-accent transition-colors">联系</a>
+          </nav>
+          
+          <div class="flex gap-4">
+            <a href="#" class="text-gray-400 hover:text-accent transition-colors">
+              <i class="fa fa-instagram text-xl"></i>
+            </a>
+            <a href="#" class="text-gray-400 hover:text-accent transition-colors">
+              <i class="fa fa-behance text-xl"></i>
+            </a>
+            <a href="#" class="text-gray-400 hover:text-accent transition-colors">
+              <i class="fa fa-dribbble text-xl"></i>
+            </a>
+            <a href="#" class="text-gray-400 hover:text-accent transition-colors">
+              <i class="fa fa-weixin text-xl"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+      
+      <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-500">
+        <p>&copy; 2023 聊备·Design. 保留所有权利。</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 交互功能JS -->
+  <script>
+    // 导航栏与移动端菜单
+    const navbar = document.getElementById('navbar');
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const backToTop = document.getElementById('back-to-top');
+    
+    // 创建返回顶部按钮
+    backToTop = document.createElement('button');
+    backToTop.id = 'back-to-top';
+    backToTop.className = 'fixed bottom-6 right-6 bg-accent text-white p-3 rounded-full shadow-lg opacity-0 invisible transition-all duration-300 hover:bg-accent/90 z-50';
+    backToTop.innerHTML = '<i class="fa fa-chevron-up"></i>';
+    document.body.appendChild(backToTop);
+    
+    menuToggle.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    
+    window.addEventListener('scroll', () => {
+      // 导航栏阴影效果
+      navbar.classList.toggle('shadow-md', window.scrollY > 100);
+      
+      // 返回顶部按钮显示/隐藏
+      if (window.scrollY > 300) {
+        backToTop.classList.remove('opacity-0', 'invisible');
+        backToTop.classList.add('opacity-100', 'visible');
+      } else {
+        backToTop.classList.add('opacity-0', 'invisible');
+        backToTop.classList.remove('opacity-100', 'visible');
+      }
+    });
+    
+    // 作品分类筛选
+    const categoryBtns = document.querySelectorAll('.category-btn');
+    const workItems = document.querySelectorAll('.work-item');
+    
+    categoryBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        // 更新按钮样式
+        categoryBtns.forEach(b => {
+          b.classList.remove('active', 'bg-primary', 'text-white');
+          b.classList.add('bg-gray', 'text-primary');
+        });
+        btn.classList.add('active', 'bg-primary', 'text-white');
+        btn.classList.remove('bg-gray', 'text-primary');
+        
+        // 筛选作品
+        const category = btn.getAttribute('data-category');
+        workItems.forEach(item => {
+          item.style.display = category === 'all' || item.dataset.category === category ? 'block' : 'none';
+        });
+      });
+    });
+    
+    // 作品查看模态框
+    const modalContainer = document.createElement('div');
+    modalContainer.id = 'work-modal';
+    modalContainer.className = 'fixed inset-0 z-50 flex items-center justify-center bg-black/80 opacity-0 invisible transition-all duration-300';
+    modalContainer.innerHTML = `
+      <div class="relative w-full max-w-4xl p-4">
+        <button id="close-modal" class="absolute -top-12 right-4 text-white text-2xl hover:text-accent transition-colors">
+          <i class="fa fa-times"></i>
+        </button>
+        <div class="bg-white rounded-xl overflow-hidden">
+          <div class="aspect-[4/3]">
+            <img id="modal-image" src="" alt="作品大图" class="img-cover">
+          </div>
+          <div class="p-6">
+            <h3 id="modal-title" class="text-2xl font-bold mb-2"></h3>
+            <p id="modal-category" class="text-secondary mb-4"></p>
+            <p id="modal-description" class="text-gray-700"></p>
+          </div>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(modalContainer);
+    
+    const workModal = document.getElementById('work-modal');
+    const modalImage = document.getElementById('modal-image');
+    const modalTitle = document.getElementById('modal-title');
+    const modalCategory = document.getElementById('modal-category');
+    const modalDescription = document.getElementById('modal-description');
+    const closeModal = document.getElementById('close-modal');
+    
+    // 作品描述数据
+    const workDescriptions = {
+      '有机食品系列包装': '简约风格的有机食品包装设计，突出自然与健康，采用环保材料，体现品牌理念。',
+      '手工巧克力礼盒': '高端巧克力品牌包装，强调质感与奢华，独特的开合方式提升用户体验。',
+      '天然香薰系列': '简约优雅的香薰包装，体现自然与宁静，色彩搭配与香气特性相呼应。',
+      '高端香水包装': '奢华风格的香水包装设计，彰显品牌气质，材质选择与工艺处理精益求精。',
+      '奢华礼盒系列': '适用于高端礼品的包装设计，注重细节与质感，可重复使用的结构设计。',
+      '定制礼品包装': '个性化定制的礼品包装，满足独特需求，融入个人故事与情感表达。',
+      '春节限定包装': '融合传统元素的春节礼品包装设计，红色为主色调，传递喜庆氛围。',
+      '中秋礼盒设计': '结合传统与现代的中秋礼品包装，体现团圆美满的节日内涵。',
+      '圣诞主题包装': '充满节日氛围的圣诞礼品包装设计，温暖色调与雪花元素营造节日气氛。'
+    };
+    
+    // 点击作品打开模态框
+    workItems.forEach(item => {
+      item.addEventListener('click', () => {
+        const imgSrc = item.querySelector('img').src;
+        const title = item.querySelector('h3').textContent;
+        const category = item.querySelector('p').textContent;
+        
+        modalImage.src = imgSrc;
+        modalTitle.textContent = title;
+        modalCategory.textContent = category;
+        modalDescription.textContent = workDescriptions[title] || '精心设计的包装作品，融合创意与实用性。';
+        
+        workModal.classList.remove('opacity-0', 'invisible');
+        workModal.classList.add('opacity-100', 'visible');
+        document.body.style.overflow = 'hidden';
+      });
+    });
+    
+    // 关闭模态框
+    const hideModal = () => {
+      workModal.classList.add('opacity-0', 'invisible');
+      workModal.classList.remove('opacity-100', 'visible');
+      document.body.style.overflow = '';
+    };
+    
+    closeModal.addEventListener('click', hideModal);
+    workModal.addEventListener('click', e => e.target === workModal && hideModal());
+    
+    // 返回顶部功能
+    backToTop.addEventListener('click', () => {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    });
+    
+    // 联系表单提交处理
+    document.getElementById('contact-form').addEventListener('submit', e => {
+      e.preventDefault();
+      
+      const submitBtn = e.submitter;
+      const originalText = submitBtn.textContent;
+      
+      // 模拟提交状态
+      submitBtn.disabled = true;
+      submitBtn.textContent = '发送中...';
+      
+      // 模拟提交成功
+      setTimeout(() => {
+        alert('消息发送成功！我会尽快回复您。');
+        e.target.reset();
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalText;
+      }, 1500);
+    });
+  </script>
+</body>
+</html>
